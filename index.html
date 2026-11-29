@@ -1382,14 +1382,15 @@ margin-right: 0; }
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 2
   name                 value     
-  &lt;chr~&gt;               &lt;vecvec~&gt; 
+  <span style="font-style: italic;">&lt;chr~&gt;</span>               <span style="font-style: italic;">&lt;vecvec~&gt;</span> 
 1 Name                 Clippy    
 2 Species              paperclip 
 3 Approx date of death 2007-01-01
-4 Weight in grams      0.9       </code></pre>
+4 Weight in grams      0.9       
+</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># the type of each value</span></span>
-<span id="cb3-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, \(i) <span class="fu">class</span>(df<span class="sc">$</span>value[[i]])[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># the type of each value</span></span>
+<span id="cb2-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, \(i) <span class="fu">class</span>(df<span class="sc">$</span>value[[i]])[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] &quot;character&quot; &quot;character&quot; &quot;POSIXct&quot;   &quot;numeric&quot;  </code></pre>
 </div>
@@ -1409,17 +1410,18 @@ margin-right: 0; }
 </div><div class="column" style="width:61%;">
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href aria-hidden="true" tabindex="-1"></a>sites <span class="ot">&lt;-</span> <span class="fu">read_mixcel</span>(<span class="st">&quot;data/formatting.xlsx&quot;</span>)</span>
-<span id="cb5-2"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># ~ marks columns with styled cells</span></span>
-<span id="cb5-3"><a href aria-hidden="true" tabindex="-1"></a>sites</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href aria-hidden="true" tabindex="-1"></a>sites <span class="ot">&lt;-</span> <span class="fu">read_mixcel</span>(<span class="st">&quot;data/formatting.xlsx&quot;</span>)</span>
+<span id="cb4-2"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># ~ marks columns with styled cells</span></span>
+<span id="cb4-3"><a href aria-hidden="true" tabindex="-1"></a>sites</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   Site       Count Change
-  &lt;chr~&gt;    &lt;dbl~&gt; &lt;dbl~&gt;
+  <span style="font-style: italic;">&lt;chr~&gt;</span>    <span style="font-style: italic;">&lt;dbl~&gt;</span> <span style="font-style: italic;">&lt;dbl~&gt;</span>
 1 Melbourne    120   0.12
-2 Auckland      85  -0.04
+2 Auckland     <span style="color: #080808; background-color: #FFFF00;"> 85</span>  <span style="color: #D70000; font-style: italic;">-0.04</span>
 3 Suva          42   0.08
-4 Total        247   0.07</code></pre>
+4 <span style="font-weight: bold;">Total    </span>    <span style="font-weight: bold;">247</span>  <span style="font-weight: bold;"> 0.07</span>
+</code></pre>
 </div>
 </div>
 </div>
@@ -1431,19 +1433,19 @@ margin-right: 0; }
 <div class="column" style="width:50%;">
 <h3 id="access">Access</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">cell_style</span>(sites<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">cell_style</span>(sites<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;stylish[4]&gt;
 [1] Calibri 11           Calibri 11 [#FFFF00] Calibri 11          
 [4] Calibri 11 b        </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">fill_fg_color</span>(sites<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">fill_fg_color</span>(sites<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA        &quot;#FFFF00&quot; NA        NA       </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># which site is highlighted?</span></span>
-<span id="cb11-2"><a href aria-hidden="true" tabindex="-1"></a>yellow <span class="ot">&lt;-</span> <span class="fu">fill_fg_color</span>(sites<span class="sc">$</span>Count) <span class="sc">==</span> <span class="st">&quot;#FFFF00&quot;</span></span>
-<span id="cb11-3"><a href aria-hidden="true" tabindex="-1"></a>sites<span class="sc">$</span>Site[<span class="fu">which</span>(yellow)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># which site is highlighted?</span></span>
+<span id="cb9-2"><a href aria-hidden="true" tabindex="-1"></a>yellow <span class="ot">&lt;-</span> <span class="fu">fill_fg_color</span>(sites<span class="sc">$</span>Count) <span class="sc">==</span> <span class="st">&quot;#FFFF00&quot;</span></span>
+<span id="cb9-3"><a href aria-hidden="true" tabindex="-1"></a>sites<span class="sc">$</span>Site[<span class="fu">which</span>(yellow)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;stylish character[1]&gt;
 [1] Auckland</code></pre>
@@ -1453,18 +1455,18 @@ margin-right: 0; }
 <div class="fragment">
 <h3 id="add-and-change">Add and change</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href aria-hidden="true" tabindex="-1"></a>fills <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(yellow, <span class="st">&quot;yellow&quot;</span>, <span class="cn">NA</span>)</span>
-<span id="cb13-2"><a href aria-hidden="true" tabindex="-1"></a>sites<span class="sc">$</span>Site <span class="ot">&lt;-</span> <span class="fu">add_style</span>(sites<span class="sc">$</span>Site,</span>
-<span id="cb13-3"><a href aria-hidden="true" tabindex="-1"></a>  <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">color =</span> fills))</span>
-<span id="cb13-4"><a href aria-hidden="true" tabindex="-1"></a>sites<span class="sc">$</span>Count <span class="ot">&lt;-</span> <span class="fu">add_style</span>(sites<span class="sc">$</span>Count,</span>
-<span id="cb13-5"><a href aria-hidden="true" tabindex="-1"></a>  <span class="at">font =</span> <span class="fu">list</span>(<span class="at">italic =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb13-6"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">cell_style</span>(sites<span class="sc">$</span>Site[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href aria-hidden="true" tabindex="-1"></a>fills <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(yellow, <span class="st">&quot;yellow&quot;</span>, <span class="cn">NA</span>)</span>
+<span id="cb11-2"><a href aria-hidden="true" tabindex="-1"></a>sites<span class="sc">$</span>Site <span class="ot">&lt;-</span> <span class="fu">add_style</span>(sites<span class="sc">$</span>Site,</span>
+<span id="cb11-3"><a href aria-hidden="true" tabindex="-1"></a>  <span class="at">fill =</span> <span class="fu">list</span>(<span class="at">color =</span> fills))</span>
+<span id="cb11-4"><a href aria-hidden="true" tabindex="-1"></a>sites<span class="sc">$</span>Count <span class="ot">&lt;-</span> <span class="fu">add_style</span>(sites<span class="sc">$</span>Count,</span>
+<span id="cb11-5"><a href aria-hidden="true" tabindex="-1"></a>  <span class="at">font =</span> <span class="fu">list</span>(<span class="at">italic =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb11-6"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">cell_style</span>(sites<span class="sc">$</span>Site[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;stylish[2]&gt;
 [1] Calibri 11 [#FFFF00] Calibri 11          </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># other properties are kept</span></span>
-<span id="cb15-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">cell_style</span>(sites<span class="sc">$</span>Count[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href aria-hidden="true" tabindex="-1"></a><span class="co"># other properties are kept</span></span>
+<span id="cb13-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">cell_style</span>(sites<span class="sc">$</span>Count[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;stylish[2]&gt;
 [1] Calibri 11 i [#FFFF00] Calibri 11 i          </code></pre>
@@ -1485,23 +1487,25 @@ margin-right: 0; }
 </div><div class="column" style="width:61%;">
 <div class="fragment">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href aria-hidden="true" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">mixcel_example</span>(<span class="st">&quot;headers.xlsx&quot;</span>)</span>
-<span id="cb17-2"><a href aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_mixcel</span>(path, <span class="at">col_rows =</span> <span class="dv">2</span>)</span>
-<span id="cb17-3"><a href aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href aria-hidden="true" tabindex="-1"></a>path <span class="ot">&lt;-</span> <span class="fu">mixcel_example</span>(<span class="st">&quot;headers.xlsx&quot;</span>)</span>
+<span id="cb15-2"><a href aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_mixcel</span>(path, <span class="at">col_rows =</span> <span class="dv">2</span>)</span>
+<span id="cb15-3"><a href aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 3
   Region Revenue$`2020` $`2021` $`2022` Costs$`2020` $`2021`
-  &lt;chr&gt;           &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;        &lt;dbl&gt;   &lt;dbl&gt;
+  <span style="font-style: italic;">&lt;chr&gt;</span>           <span style="font-style: italic;">&lt;dbl&gt;</span>   <span style="font-style: italic;">&lt;dbl&gt;</span>   <span style="font-style: italic;">&lt;dbl&gt;</span>        <span style="font-style: italic;">&lt;dbl&gt;</span>   <span style="font-style: italic;">&lt;dbl&gt;</span>
 1 North              10      12      13            5       6
-2 South               8       9      11            4       4</code></pre>
+2 South               8       9      11            4       4
+</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>Revenue</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>Revenue</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 3
   `2020` `2021` `2022`
-   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+   <span style="font-style: italic;">&lt;dbl&gt;</span>  <span style="font-style: italic;">&lt;dbl&gt;</span>  <span style="font-style: italic;">&lt;dbl&gt;</span>
 1     10     12     13
-2      8      9     11</code></pre>
+2      8      9     11
+</code></pre>
 </div>
 </div>
 </div>
