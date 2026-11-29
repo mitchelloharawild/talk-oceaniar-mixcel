@@ -12,11 +12,16 @@ hex-alt: mixcel hex sticker
 format:
   oceaniar-revealjs:
     embed-resources: true
-    css: [sticker.css]
+    css: [excel.css, sticker.css]
     footer: "[Oceania[R]{.r} [2026]{.yr}]{.wm} [github.com/mitchelloharawild/mixcel](https://github.com/mitchelloharawild/mixcel)"
 execute:
   echo: true
 ---
+
+```{r}
+#| include: false
+source("R/excel-preview.R")
+```
 
 ## Keep everything {kicker="The idea"}
 
@@ -48,6 +53,126 @@ Each cell keeps its context
 | Cell style | fill, borders, alignment, formats   |
 | Comments   | author and text                     |
 
+:::
+:::
+
+## Mixed types {.demo kicker="Values"}
+
+::: columns
+::: {.column width="39%"}
+
+```{r}
+#| echo: false
+excel_preview(
+  mixcel::mixcel_example("clippy.xlsx"),
+  widths = c(280, 170)
+)
+```
+
+:::
+::: {.column width="61%"}
+::: {.fragment}
+
+```{r}
+library(mixcel)
+df <- read_mixcel(
+  mixcel_example("clippy.xlsx")
+)
+df
+# the type of each value
+sapply(1:4, \(i) class(df$value[[i]])[1])
+```
+
+:::
+:::
+:::
+
+## Formatting {.demo kicker="Metadata"}
+
+::: columns
+::: {.column width="39%"}
+
+```{r}
+#| echo: false
+excel_preview("data/formatting.xlsx", widths = c(180, 110, 110))
+```
+
+:::
+::: {.column width="61%"}
+::: {.fragment}
+
+```{r}
+sites <- read_mixcel("data/formatting.xlsx")
+# ~ marks columns with styled cells
+sites
+```
+
+:::
+:::
+:::
+
+## Working with styles {.demo kicker="Cell styles"}
+
+::: columns
+::: {.column width="50%"}
+
+### Access
+
+```{r}
+cell_style(sites$Count)
+fill_fg_color(sites$Count)
+# which site is highlighted?
+yellow <- fill_fg_color(sites$Count) == "#FFFF00"
+sites$Site[which(yellow)]
+```
+
+:::
+::: {.column width="50%"}
+::: {.fragment}
+
+### Add and change
+
+```{r}
+fills <- ifelse(yellow, "yellow", NA)
+sites$Site <- add_style(sites$Site,
+  fill = list(color = fills))
+sites$Count <- add_style(sites$Count,
+  font = list(italic = TRUE))
+cell_style(sites$Site[2:3])
+# other properties are kept
+cell_style(sites$Count[2:3])
+```
+
+:::
+:::
+:::
+
+## Merged headers {.demo kicker="Hierarchical column names"}
+
+::: columns
+::: {.column width="39%"}
+
+```{r}
+#| echo: false
+excel_preview(
+  mixcel::mixcel_example("headers.xlsx"),
+  merges = c("A1:A2", "B1:D1", "E1:F1"),
+  widths = c(105, 72, 72, 72, 72, 72)
+)
+```
+
+:::
+::: {.column width="61%"}
+::: {.fragment}
+
+```{r}
+path <- mixcel_example("headers.xlsx")
+df <- read_mixcel(path, col_rows = 2)
+df
+df$Revenue
+```
+
+:::
 :::
 :::
 
