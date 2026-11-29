@@ -203,21 +203,21 @@ Values by type, style ids, a style table, merges, comments^\*^
 
 ::: {.fragment}
 
-### Inside a `mixcel` column
+### A `mixcel` column is a vctrs record
 
 ::: anatomy
 ::: part
-**Values** are a `vecvec`: one vector per type
+**Values** keep their type: a plain vector, or a `vecvec` when types mix
 
-`<chr>` `<date>` `<lgl>` `<dbl>`
+`<dbl>` `<chr>` `<vecvec>`
 :::
 ::: plus
 \+
 :::
 ::: part
-**Styles** are `stylish`: one id per cell
+**Styles** are `stylish`: a record of style properties, one per cell
 
-`1 2 1 1` → shared style table
+`font_bold` `font_color` `fill_fg_color`
 :::
 :::
 
