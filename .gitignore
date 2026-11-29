@@ -1,0 +1,9 @@
+/.quarto/
+*.html
+!_extensions/**/*.html
+*_files/
+*_cache/
+**/*.quarto_ipynb
+.Rproj.user
+.Rhistory
+.RData

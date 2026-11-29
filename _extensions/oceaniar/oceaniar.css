@@ -1,0 +1,196 @@
+/* OceaniaR 2026 slides. Structure and slide styles; Sass variables are in oceaniar.scss.
+   Slides are 1600 x 900. Backgrounds are drawn on reveal's .slide-background, which
+   carries the slide's classes, so they bleed to the edge of any screen.
+   Artwork in img/ is redrawn from the hex by _dev/theme-art.R. */
+@font-face { font-family: "OceaniaR Sans"; font-weight: 400; src: url(fonts/NotoSans-Regular.woff2) format("woff2"); }
+@font-face { font-family: "OceaniaR Sans"; font-weight: 400; font-style: italic; src: url(fonts/NotoSans-Italic.woff2) format("woff2"); }
+@font-face { font-family: "OceaniaR Sans"; font-weight: 600; src: url(fonts/NotoSans-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: "OceaniaR Sans"; font-weight: 700; src: url(fonts/NotoSans-Bold.woff2) format("woff2"); }
+@font-face { font-family: "OceaniaR Sans"; font-weight: 900; src: url(fonts/NotoSans-Black.woff2) format("woff2"); }
+@font-face { font-family: "OceaniaR Mono"; font-weight: 400; src: url(fonts/NotoSansMono-Regular.woff2) format("woff2"); }
+@font-face { font-family: "OceaniaR Mono"; font-weight: 700; src: url(fonts/NotoSansMono-Bold.woff2) format("woff2"); }
+:root {
+  /* hex colours */
+  --sea: #0b3c5d; --wave: #2ec4b6; --coral: #ff6b4a;
+  /* shades for text and rules */
+  --wave-dark: #0d7a71; --wave-pale: #b5e8e2; --coral-dark: #c43d1d; --mist: #b4d6e3; --grey: #4a5a66;
+  --display: "OceaniaR Sans", "Noto Sans", system-ui, sans-serif;
+  --px: 100px;
+  --hexclip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* ---------- frame ---------- */
+.reveal .slides > section, .reveal .slides > section > section { box-sizing: border-box; }
+.reveal .slides section.slide { box-sizing: border-box; height: 100%; padding: 76px var(--px) 110px; }
+.reveal .slides > section.stack { padding: 0; height: 100%; }
+.reveal .slides section.slide > h2 { margin: 0 0 .7em; text-wrap: balance; }
+.reveal h1, .reveal h2, .reveal h3 { letter-spacing: -.01em; }
+.reveal .slides section h3 { margin: .9em 0 .35em; }
+.reveal .slides section h3:first-child { margin-top: 0; }
+.reveal p { margin: 0 0 .7em; }
+.reveal :is(ul, ol) { display: block; }
+.reveal ul, .reveal ol { margin: 0 0 .7em 1em; }
+.reveal li { margin-bottom: .35em; padding-left: .15em; }
+.reveal ul > li::marker { color: var(--coral); }
+.reveal ol > li::marker { color: var(--wave-dark); font-weight: 700; }
+.reveal .slides a { text-decoration: underline; text-decoration-color: var(--wave); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+.reveal .columns { display: flex; gap: 60px; }
+.reveal .columns > .column { min-width: 0; flex: 1 1 auto; }
+.reveal section[data-kicker]::before { content: attr(data-kicker); display: block; }
+.reveal .kick, .reveal section[data-kicker]::before { font-weight: 700; font-size: 24px; line-height: 1.2; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 14px; color: var(--coral-dark); }
+/* wordmark, as on the hex: "Oceania" semibold with a black "R" */
+.reveal .wm { font-weight: 600; letter-spacing: -.01em; line-height: 1; color: var(--sea); white-space: nowrap; }
+.reveal .wm .r { font-weight: 900; color: var(--coral); }
+.reveal .wm .yr { color: var(--wave-dark); }
+.reveal .muted { color: var(--grey); }
+.reveal .tag { display: inline-block; font-weight: 700; font-size: .62em; letter-spacing: .06em; text-transform: uppercase; border: 4px solid var(--coral); border-radius: 99px; padding: .12em .75em; vertical-align: .18em; }
+
+/* ---------- footer: thin teal rule ---------- */
+.reveal .footer { --s: var(--slide-scale, 1); position: fixed; left: calc(var(--px) * var(--s)); right: calc(var(--px) * var(--s)); bottom: calc(24px * var(--s)); width: auto !important; margin: 0 !important; padding: calc(13px * var(--s)) 0 0; border-top: calc(3px * var(--s)) solid var(--wave); text-align: left !important; font-size: calc(20px * var(--s)) !important; line-height: 1.5; color: var(--grey); z-index: 5; display: block; }
+.reveal .footer p { margin: 0; font-size: inherit !important; }
+.reveal .footer .wm { display: inline-block; font-size: 1.15em; line-height: 1.3; padding-left: 1.75em; margin-right: .9em; background: url(img/logo.svg) left center / auto 1.4em no-repeat; }
+.reveal .footer a { color: inherit !important; text-decoration: none; }
+.reveal .slide-number, .reveal .slide-number a { color: var(--grey) !important; font-family: var(--display) !important; font-weight: 600; background: none; }
+.reveal .slide-number { --s: var(--slide-scale, 1); position: fixed; right: calc(var(--px) * var(--s)) !important; bottom: calc(22px * var(--s)) !important; font-size: calc(20px * var(--s)) !important; padding: 0; line-height: 1.3; z-index: 6; }
+/* slides that carry their own branding, or none */
+.reveal:has(section.present:is(.oceaniar-title, .title-slide, .image-full, .no-footer)) > :is(.footer, .slide-number) { display: none !important; }
+.reveal:has(section.present.night) > :is(.footer, .slide-number), .reveal:has(section.present.night) > .footer :is(p, a, .wm .yr), .reveal:has(section.present.night) > .slide-number a { color: var(--mist) !important; }
+.reveal:has(section.present.night) > .footer .wm { color: #fff !important; }
+
+/* ---------- backgrounds ---------- */
+.reveal .slide-background.slide::before, .reveal .slide-background.slide::after { content: ""; position: absolute; pointer-events: none; background-repeat: no-repeat; }
+/* navy: titles, section dividers and .night slides */
+.reveal .slide-background:is(.night, .title-slide:not(.light)) { background-color: var(--sea); }
+/* Southern Cross, top right */
+.reveal .slide-background.night:not(.title-slide, .oceaniar-title)::before { top: 3.5%; right: 3.5%; width: 6.5%; aspect-ratio: 210 / 260; background-image: url(img/cross.svg); background-size: contain; opacity: .5; }
+/* low swell behind the footer */
+.reveal .slide-background.night:not(.title-slide, .oceaniar-title)::after { left: 0; right: 0; bottom: 0; height: 17%; background-image: url(img/swell.svg); background-size: 100% 100%; }
+/* breaking wave along the bottom of titles and section dividers */
+.reveal .slide-background:is(.title-slide, .oceaniar-title)::after { left: 0; right: 0; bottom: 0; aspect-ratio: 1600 / 350; background-image: url(img/wave.svg); background-size: 100% 100%; }
+.reveal .slide-background.title-slide:not(.oceaniar-title)::after { bottom: -3.5vw; }
+/* a taller wave on the title slide */
+.reveal .slide-background.oceaniar-title::after { aspect-ratio: 1600 / 488; background-image: url(img/wave-title.svg); }
+.reveal .slide-background:is(.title-slide, .oceaniar-title):not(.has-art)::before { top: 6%; right: 7%; width: 12%; aspect-ratio: 210 / 260; background-image: url(img/cross.svg); background-size: contain; }
+.reveal .slide-background:is(.title-slide, .oceaniar-title).light:not(.has-art)::before { background-image: url(img/cross-teal.svg); }
+.reveal .slide-background:is(.plain, .image-full)::before, .reveal .slide-background:is(.plain, .image-full).night::after { display: none; }
+
+/* text on navy */
+.reveal section.slide:is(.night, .title-slide:not(.light)), .reveal section.slide:is(.night, .title-slide:not(.light)) :is(h1, h2, h3, h4, strong, .wm, dt) { color: #fff; }
+.reveal section.slide:is(.night, .title-slide:not(.light)) .wm .r { color: var(--coral); }
+.reveal section.slide:is(.night, .title-slide:not(.light)) .wm .yr { color: var(--wave); }
+.reveal section.slide:is(.night, .title-slide:not(.light)) .kick, .reveal section.slide:is(.night, .title-slide:not(.light))[data-kicker]::before { color: var(--coral); }
+.reveal section.slide:is(.night, .title-slide:not(.light)) li::marker { color: var(--wave); }
+.reveal section.slide:is(.night, .title-slide:not(.light)) :is(.muted, .org, .subtitle) { color: var(--mist); }
+.reveal .slides section.slide:is(.night, .title-slide:not(.light)) a { color: #fff; }
+.reveal section.night :not(pre) > code { color: #fff; background: #1a5880; }
+
+/* layouts that place their content: flex columns over the full slide */
+.reveal .slides section.slide:is(.oceaniar-title, .title-slide, .image-full):not([style*="display: none"]) { display: flex !important; flex-direction: column; justify-content: center; }
+
+/* ---------- title slide ---------- */
+.reveal .slides section.oceaniar-title { padding: 56px var(--px) 38px; text-align: left; }
+.reveal .slides section.oceaniar-title :is(h1, p) { text-align: left; }
+.reveal section.oceaniar-title .lockup { display: flex; align-items: center; gap: 24px; }
+.reveal .hexlogo { flex: none; width: 104px; aspect-ratio: 520 / 600; background: url(img/logo.svg) center / contain no-repeat; }
+/* an outline so the navy hex reads on a navy slide */
+.reveal section.night.oceaniar-title .hexlogo { filter: drop-shadow(0 0 2px var(--wave)) drop-shadow(0 0 1px var(--wave)); }
+.reveal section.oceaniar-title .lockup .wm { font-size: 58px; margin: 0; }
+.reveal section.oceaniar-title .org { font-size: 22px; margin: 10px 0 0; color: var(--grey); }
+.reveal section.oceaniar-title .title-main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1180px; padding-bottom: 120px; }
+.reveal section.oceaniar-title .kick { font-size: 26px; }
+.reveal section.oceaniar-title h1.title { font-size: 104px; line-height: 1.06; margin: 0; text-wrap: balance; }
+.reveal section.oceaniar-title .subtitle { font-size: 40px; margin: 22px 0 0; color: var(--grey); line-height: 1.3; max-width: 900px; text-wrap: balance; }
+/* authors and date sit on the wave */
+/* an author's `icon`, left of their name */
+.reveal .slides section.oceaniar-title .person-icon { display: inline-block; height: .9em; width: auto; margin: 0 .35em 0 0; vertical-align: -.08em; }
+.reveal section.oceaniar-title .title-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 60px; }
+.reveal section.oceaniar-title .title-foot :is(p, b) { color: var(--sea); }
+.reveal section.oceaniar-title .people { display: flex; flex-wrap: wrap; gap: 8px 56px; }
+.reveal section.oceaniar-title .person { margin: 0; font-size: 34px; line-height: 1.25; }
+.reveal section.oceaniar-title .person span { display: block; font-size: 23px; }
+.reveal section.oceaniar-title .date { margin: 0; font-size: 26px; font-weight: 600; white-space: nowrap; }
+.reveal section.oceaniar-title.has-art .title-main { max-width: 900px; }
+.reveal section.oceaniar-title.has-art h1.title { font-size: 96px; }
+/* hex: a package sticker (any hex-shaped image) */
+.reveal section.oceaniar-title .title-hex { position: absolute; right: var(--px); top: 56px; width: 220px; }
+.reveal .slides section.oceaniar-title .title-hex img { display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; }
+/* photo: a portrait cropped to a hexagon */
+.reveal section.oceaniar-title .hexphoto { position: absolute; right: 130px; top: 80px; width: 400px; aspect-ratio: .866; background: var(--coral); clip-path: var(--hexclip); }
+.reveal .hexphoto p { margin: 0; }
+.reveal .slides .hexphoto img { position: absolute; inset: 8px; width: calc(100% - 16px) !important; height: calc(100% - 16px) !important; max-width: none; max-height: none; margin: 0; object-fit: cover; object-position: 50% 35%; clip-path: var(--hexclip); }
+
+/* ---------- section dividers (level 1 headings) ---------- */
+.reveal .slides section.title-slide:not(.oceaniar-title) { text-align: left; padding-bottom: 260px; }
+.reveal .slides section.title-slide:not(.oceaniar-title) h1 { font-size: 112px; line-height: 1.05; margin: 0; max-width: 1150px; text-wrap: balance; }
+.reveal .slides section.title-slide:not(.oceaniar-title) p { font-size: 40px; margin: 24px 0 0; }
+.reveal .slides section.title-slide:not(.oceaniar-title, .light) p { color: var(--mist); }
+.reveal .slides section.title-slide:not(.oceaniar-title)[data-kicker]::before { font-size: 28px; }
+
+/* ---------- content styles ---------- */
+/* hexes: a list as outlined hexagons, for three or four short points */
+.reveal .hexes > ul { display: flex; justify-content: center; gap: 46px; list-style: none; margin: 10px 0 0; padding: 0; }
+.reveal .hexes > ul > li { position: relative; width: 430px; max-width: 32%; aspect-ratio: .866; margin: 0; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 28px; line-height: 1.35; background: var(--wave); clip-path: var(--hexclip); isolation: isolate; }
+.reveal .hexes > ul > li::before { content: ""; position: absolute; inset: 7px; background: #fff; clip-path: var(--hexclip); z-index: -1; }
+.reveal .hexes > ul > li p { margin: 0; }
+.reveal .hexes > ul > li strong { display: block; font-weight: 700; color: var(--sea); font-size: 40px; line-height: 1.15; margin-bottom: 12px; }
+.reveal .hexes > ul > li br:first-of-type { display: none; }
+.reveal section.night .hexes > ul > li::before { background: var(--sea); }
+.reveal .slides section.night .hexes > ul > li strong { color: #fff; }
+/* sticker pinned to the top right: ![](hex.svg){.hex-corner .nostretch} */
+.reveal .slides section img.hex-corner { position: absolute; top: 50px; right: 80px; width: 240px; height: auto; max-width: none; max-height: none; margin: 0; }
+/* side images with a hexagon edge */
+.reveal .slides section img.image-right, .reveal .slides section img.image-left { position: absolute; top: 0; width: 36% !important; height: 100% !important; max-width: none; max-height: none; margin: 0; object-fit: cover; z-index: 1; }
+.reveal .slides section img.image-right { right: 0; clip-path: polygon(16% 0, 100% 0, 100% 100%, 16% 100%, 0 50%); }
+.reveal .slides section img.image-left { left: 0; clip-path: polygon(0 0, 84% 0, 100% 50%, 84% 100%, 0 100%); }
+.reveal:has(section.slide.present img.image-right) > .footer { right: calc(1600px * .4 * var(--s)); }
+.reveal:has(section.slide.present img.image-left) > .footer { left: calc(1600px * .4 * var(--s)); }
+.reveal:has(section.slide.present img.image-right) > .slide-number { right: calc(1600px * .4 * var(--s)) !important; }
+/* a heading next to a left image moves clear of it */
+.reveal .slides section.slide:has(img.image-left) > h2 { margin-left: 41%; }
+/* full image: ## Title {.image-full background-image="..."} */
+.reveal .slides section.slide.image-full { justify-content: flex-end !important; padding: 0 var(--px) 80px; }
+.reveal .slide-background.image-full::after { inset: 0; background: linear-gradient(to top, rgba(7,38,60,.93), rgba(7,38,60,.5) 34%, transparent 62%); }
+.reveal .slides section.image-full, .reveal .slides section.image-full > h2 { color: #fff; }
+.reveal .slides section.image-full > h2 { font-size: 80px; margin: 0; }
+.reveal .slides section.image-full > p { font-size: 36px; margin: 14px 0 0; }
+
+/* ---------- components ---------- */
+.reveal pre, .reveal div.sourceCode { border-radius: 10px; }
+.reveal code { font-variant-ligatures: none; }
+.reveal pre code { padding: 22px 28px !important; }
+.reveal div.sourceCode { border: 3px solid var(--wave-pale) !important; box-shadow: none; margin: 0 0 20px; width: 100%; }
+/* R output: set off from the code by a coral bar */
+.reveal .slides .cell { margin: 0; }
+.reveal .slides .cell-output pre { width: 100%; box-sizing: border-box; margin: 0 0 20px; box-shadow: none; border: 0; border-left: 6px solid var(--coral); border-radius: 0; font-size: .6em; }
+.reveal .slides .cell-output pre code { padding: 4px 24px !important; background: none; color: var(--grey); }
+.reveal .slides section.night .cell-output pre code { color: var(--mist); }
+.reveal .slides table { font-size: 30px; width: 100%; border-collapse: collapse; margin: 0; }
+.reveal .slides table caption { font-size: 26px; color: var(--grey); text-align: left; }
+.reveal .slides table th { color: var(--sea); border-bottom: 4px solid var(--wave); padding: 12px 18px 12px 0; }
+.reveal .slides table td { border-bottom: 2px solid var(--wave-pale); padding: 12px 18px 12px 0; font-variant-numeric: tabular-nums; }
+.reveal .slides table tbody tr:last-child > * { border-bottom: 2px solid var(--wave-pale); }
+.reveal .slides section.night table th { color: #fff; }
+/* callouts: a ruled panel with a coloured hexagon */
+.reveal .callout.callout { --dot: var(--wave); border: 3px solid var(--wave-pale) !important; border-radius: 10px; background: #fff; box-shadow: none; margin: 0 0 24px; padding: 22px 28px; font-size: 1em; color: #14242f; }
+.reveal .callout.callout-tip { --dot: #2e9e5b; } .reveal .callout.callout-important { --dot: var(--coral); } .reveal .callout:is(.callout-warning, .callout-caution) { --dot: #f2b33d; }
+.reveal .callout.callout :is(.callout-body, .callout-content) { margin: 0 !important; }
+.reveal .callout.callout .callout-body { font-size: 30px !important; padding: 0; border: 0; }
+.reveal .callout.callout .callout-title { display: flex; align-items: center; gap: 16px; background: none !important; opacity: 1; padding: 0; margin: 0; border: 0; }
+.reveal .callout.callout .callout-title p { font-weight: 700; font-size: 32px !important; line-height: 1.25; margin: 0 !important; color: var(--sea); }
+.reveal .callout.callout .callout-icon-container { display: none; }
+.reveal .callout.callout .callout-title::before { content: ""; flex: none; width: 26px; height: 30px; background: var(--dot); clip-path: var(--hexclip); }
+.reveal .callout.callout .callout-content { padding: 8px 0 0 42px; border: 0; }
+.reveal .callout.callout .callout-content > p { margin: 0 0 .3em !important; }
+.reveal .callout.callout .callout-content > :last-child { margin-bottom: 0 !important; }
+.reveal .slides section.night .callout strong { color: var(--sea); }
+.reveal .aside, .reveal aside { color: var(--grey); }
+.reveal .slides section .aside, .reveal .slides section aside:not(.notes) { font-size: 22px; bottom: 100px; left: var(--px); }
+.reveal .slide-menu-button { display: none; }
+
+/* ---------- PDF export (?print-pdf): undo reveal's print resets ---------- */
+html:is(.reveal-print, .print-pdf) .reveal.reveal .slides section.slide { top: 0 !important; left: 0 !important; width: 1600px !important; height: 900px !important; min-height: 0 !important; box-sizing: border-box !important; z-index: 2; }
+html:is(.reveal-print, .print-pdf) .reveal .slides .pdf-page { overflow: hidden; }
+html:is(.reveal-print, .print-pdf) .reveal.reveal .slides section.slide { padding: 76px 100px 110px !important; }
+html:is(.reveal-print, .print-pdf) .reveal.reveal .slides section.slide.oceaniar-title { padding: 56px 100px 38px !important; }
+html:is(.reveal-print, .print-pdf) .reveal.reveal .slides section.slide.title-slide:not(.oceaniar-title) { padding: 76px 100px 260px !important; }
+html:is(.reveal-print, .print-pdf) .reveal.reveal .slides section.slide.image-full { padding: 0 100px 80px !important; }

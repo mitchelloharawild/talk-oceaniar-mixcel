@@ -1,0 +1,31 @@
+/*-- scss:defaults --*/
+// Hex palette
+$sea: #0b3c5d;
+$wave: #2ec4b6;
+$coral: #ff6b4a;
+
+$font-family-sans-serif: "OceaniaR Sans", "Noto Sans", system-ui, sans-serif;
+$font-family-monospace: "OceaniaR Mono", "Noto Sans Mono", ui-monospace, monospace;
+$presentation-font-size-root: 36px;
+$presentation-heading-font: "OceaniaR Sans", "Noto Sans", system-ui, sans-serif;
+$presentation-heading-font-weight: 600;
+$presentation-heading-line-height: 1.1;
+$presentation-heading-color: $sea;
+$presentation-line-height: 1.4;
+$presentation-h1-font-size: 2.7em;
+$presentation-h2-font-size: 1.7em;
+$presentation-h3-font-size: 1.15em;
+$presentation-h4-font-size: 1em;
+$body-bg: #fff;
+$body-color: #14242f;
+$link-color: $sea;
+$selection-bg: $coral;
+$code-color: $sea;
+$code-block-bg: #f2fbfa;
+$code-block-border-color: #b5e8e2;
+$code-block-font-size: 0.64em;
+$code-block-line-height: 1.5;
+$code-block-height: 640px;
+$presentation-slide-text-align: left;
+
+/*-- scss:rules --*/

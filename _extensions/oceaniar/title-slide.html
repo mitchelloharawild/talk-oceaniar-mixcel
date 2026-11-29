@@ -1,0 +1,10 @@
+<section id="$idprefix$title-slide" class="slide oceaniar-title $if(title-style)$$title-style$$else$night$endif$$if(hex)$ has-art$endif$$if(photo)$ has-art$endif$">
+<div class="lockup"><span class="hexlogo" role="img" aria-label="OceaniaR hex sticker"></span><div><p class="wm">Oceania<span class="r">R</span> <span class="yr">2026</span></p><p class="org">Naarm (Melbourne)</p></div></div>
+<div class="title-main">
+$if(kicker)$<p class="kick">$kicker$</p>$endif$
+<h1 class="title">$title$</h1>
+$if(subtitle)$<p class="subtitle">$subtitle$</p>$endif$
+</div>
+$if(hex)$<div class="title-hex"><img src="$hex$" alt="$if(hex-alt)$$hex-alt$$endif$"></div>$elseif(photo)$<div class="hexphoto"><img src="$photo$" alt="$if(photo-alt)$$photo-alt$$endif$"></div>$endif$
+<div class="title-foot"><div class="people">$for(by-author)$<p class="person">$if(it.metadata.icon)$<img class="person-icon" src="$it.metadata.icon$" alt="">$endif$<b>$it.name.literal$</b>$for(it.affiliations)$<span>$it.name$</span>$endfor$</p>$endfor$</div>$if(date)$<p class="date">$date$</p>$endif$</div>
+</section>

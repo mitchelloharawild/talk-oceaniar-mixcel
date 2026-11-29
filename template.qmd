@@ -1,0 +1,156 @@
+---
+title: OceaniaR slide styles
+subtitle: Every style in the oceaniar theme
+kicker: Template
+author:
+  - name: Mitchell O'Hara-Wild
+    affiliations: Monash University
+date: 2026-11-29
+# hex: img/mixcel.svg       # optional package sticker
+# photo: img/portrait.jpg   # optional hexagon portrait (if no hex)
+# title-style: light        # white instead of navy
+format:
+  oceaniar-revealjs:
+    embed-resources: true
+---
+
+# Section divider {kicker="Part one"}
+
+On navy
+
+# Section divider {.light kicker="Part two"}
+
+On white
+
+## Regular slide
+
+* Phrases over sentences
+* One idea per slide
+* Links look [like this](https://github.com/StatSocAus/oceaniar-2026), code like `library(mixcel)`
+
+## Two columns {kicker="Label above the heading"}
+
+::: columns
+::: {.column width="50%"}
+
+### Morning
+
+* Project pitches
+* Forming groups
+
+:::
+::: {.column width="50%"}
+
+### Afternoon
+
+* Hacking
+* Show and tell
+
+:::
+:::
+
+## Regular slide on navy {.night kicker="Label above the heading"}
+
+* Add `.night` to any slide
+* Same Markdown
+
+## Code and output
+
+```{r}
+#| echo: true
+x <- c(1.5, 2, NA, 4)
+summary(x)
+```
+
+## Tables
+
+| Cell | Value    | Type    |
+|------|----------|---------|
+| A1   | abc      | text    |
+| B1   | 42       | number  |
+| A2   | #N/A     | error   |
+| B2   | TRUE     | boolean |
+
+## Callouts
+
+::: columns
+::: {.column width="50%"}
+
+::: {.callout-note}
+## Note
+Background the audience may want.
+:::
+
+::: {.callout-tip}
+## Tip
+A practical shortcut.
+:::
+
+:::
+::: {.column width="50%"}
+
+::: {.callout-important}
+## Important
+Don't miss this.
+:::
+
+::: {.callout-warning}
+## Warning
+Here be dragons.
+:::
+
+:::
+:::
+
+## Three ideas
+
+::: {.hexes}
+* **Open** \
+  Tools anyone can inspect
+* **Social** \
+  Projects for social good
+* **Local** \
+  R users across Oceania
+:::
+
+## Package sticker
+
+* `.hex-corner` pins a sticker to the top right
+
+![](img/mixcel.svg){.hex-corner .nostretch fig-alt="mixcel hex sticker"}
+
+## Image right
+
+::: columns
+::: {.column width="60%"}
+
+* Content stays in a 60% column
+* Image cropped to a hexagon edge
+
+:::
+:::
+
+![](img/melbourne.jpg){.image-right .nostretch fig-alt="Melbourne"}
+
+## Image left
+
+::: columns
+::: {.column width="40%"}
+:::
+::: {.column width="60%"}
+
+* Empty 40% column first
+* Then the content
+
+:::
+:::
+
+![](img/melbourne.jpg){.image-left .nostretch fig-alt="Melbourne"}
+
+## Full image {.image-full background-image="img/melbourne.jpg"}
+
+Full-bleed photo with a navy fade
+
+# Thank you
+
+[github.com/StatSocAus/oceaniar-2026](https://github.com/StatSocAus/oceaniar-2026)
