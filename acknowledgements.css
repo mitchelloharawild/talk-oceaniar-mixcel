@@ -1,0 +1,7 @@
+/* Acknowledgements: a large card for each person */
+.reveal .slides section .thanks-row { display: flex; gap: 56px; margin: 16px 0 40px; }
+.reveal .slides section .thanks { flex: 1; height: 380px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 3px solid var(--wave-pale); border-top: 12px solid var(--wave); border-radius: 10px; background: #f3fbfa; }
+.reveal .slides section .thanks img { display: block; width: 200px; height: 200px; max-width: none; max-height: none; margin: 0 auto 10px; border-radius: 50%; }
+.reveal .slides section .thanks p { margin: 0; line-height: 1.4; }
+.reveal .slides section .thanks strong { color: var(--sea); font-size: 58px; }
+.reveal .slides section .thanks a { font-size: 38px; }

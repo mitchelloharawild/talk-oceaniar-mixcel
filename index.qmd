@@ -12,7 +12,7 @@ hex-alt: mixcel hex sticker
 format:
   oceaniar-revealjs:
     embed-resources: true
-    css: [excel.css, architecture.css, sticker.css]
+    css: [excel.css, architecture.css, acknowledgements.css, sticker.css]
     footer: "[Oceania[R]{.r} [2026]{.yr}]{.wm} [github.com/mitchelloharawild/mixcel](https://github.com/mitchelloharawild/mixcel)"
 execute:
   echo: true
@@ -226,6 +226,39 @@ Values by type, style ids, a style table, merges, comments^\*^
 ::: footnote-note
 ^\*^ Comments are read, but not yet returned
 :::
+
+## Acknowledgements {kicker="Thank you"}
+
+::: thanks-row
+::: thanks
+![](img/adam-gruer.jpg){.nostretch fig-alt="Adam Gruer's GitHub avatar"}
+
+**Adam Gruer**
+
+[github.com/adam-gruer](https://github.com/adam-gruer)
+:::
+::: thanks
+![](img/ossiefisheater.jpg){.nostretch fig-alt="Osi Fisher's GitHub avatar"}
+
+**Osi Fisher**
+
+[github.com/ossiefisheater](https://github.com/ossiefisheater)
+:::
+:::
+
+::: {.callout-note icon=false}
+
+## AI usage
+
+Built with the help of Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5
+
+:::
+
+# Try it out
+
+`pak::pak("mitchelloharawild/mixcel")`
+
+[github.com/mitchelloharawild/mixcel](https://github.com/mitchelloharawild/mixcel)
 
 <!-- Parked slide
 
