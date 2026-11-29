@@ -1532,18 +1532,18 @@ margin-right: 0; }
 </div>
 </div>
 <div class="fragment">
-<h3 id="inside-a-mixcel-column">Inside a <code>mixcel</code> column</h3>
+<h3 id="a-mixcel-column-is-a-vctrs-record">A <code>mixcel</code> column is a vctrs record</h3>
 <div class="anatomy">
 <div class="part">
-<p><strong>Values</strong> are a <code>vecvec</code>: one vector per type</p>
-<p><code>&lt;chr&gt;</code> <code>&lt;date&gt;</code> <code>&lt;lgl&gt;</code> <code>&lt;dbl&gt;</code></p>
+<p><strong>Values</strong> keep their type: a plain vector, or a <code>vecvec</code> when types mix</p>
+<p><code>&lt;dbl&gt;</code> <code>&lt;chr&gt;</code> <code>&lt;vecvec&gt;</code></p>
 </div>
 <div class="plus">
 <p>+</p>
 </div>
 <div class="part">
-<p><strong>Styles</strong> are <code>stylish</code>: one id per cell</p>
-<p><code>1 2 1 1</code> → shared style table</p>
+<p><strong>Styles</strong> are <code>stylish</code>: a record of style properties, one per cell</p>
+<p><code>font_bold</code> <code>font_color</code> <code>fill_fg_color</code></p>
 </div>
 </div>
 </div>
