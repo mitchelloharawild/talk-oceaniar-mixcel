@@ -12,7 +12,7 @@ hex-alt: mixcel hex sticker
 format:
   oceaniar-revealjs:
     embed-resources: true
-    css: [excel.css, sticker.css]
+    css: [excel.css, architecture.css, sticker.css]
     footer: "[Oceania[R]{.r} [2026]{.yr}]{.wm} [github.com/mitchelloharawild/mixcel](https://github.com/mitchelloharawild/mixcel)"
 execute:
   echo: true
@@ -174,6 +174,57 @@ df$Revenue
 
 :::
 :::
+:::
+
+## How it works {.architecture kicker="Architecture"}
+
+::: pipeline
+::: stage
+**Spreadsheet**
+
+`.xlsx` and `.xls`
+:::
+::: stage
+**C++ reader**
+
+Adapted from readxl, using RapidXML and libxls
+:::
+::: stage
+**Raw cells**
+
+Values by type, style ids, a style table, merges, comments^\*^
+:::
+::: stage
+**R tibble**
+
+`mixcel` columns, nested under merged headers
+:::
+:::
+
+::: {.fragment}
+
+### Inside a `mixcel` column
+
+::: anatomy
+::: part
+**Values** are a `vecvec`: one vector per type
+
+`<chr>` `<date>` `<lgl>` `<dbl>`
+:::
+::: plus
+\+
+:::
+::: part
+**Styles** are `stylish`: one id per cell
+
+`1 2 1 1` → shared style table
+:::
+:::
+
+:::
+
+::: footnote-note
+^\*^ Comments are read, but not yet returned
 :::
 
 <!-- Parked slide

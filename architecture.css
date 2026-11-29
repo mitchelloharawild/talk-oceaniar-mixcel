@@ -1,0 +1,15 @@
+/* "How it works": a left-to-right pipeline, then the parts of a column */
+.reveal .slides section.architecture .pipeline { display: flex; gap: 56px; margin: 92px 0 32px; }
+.reveal .slides section.architecture .stage { position: relative; flex: 1; border: 3px solid var(--wave-pale); border-top: 10px solid var(--wave); border-radius: 10px; padding: 18px 22px; font-size: 27px; line-height: 1.35; }
+.reveal .slides section.architecture .stage:not(:last-child)::after { content: "→"; position: absolute; left: 100%; top: 50%; width: 59px; transform: translateY(-50%); text-align: center; font-size: 40px; color: var(--coral); }
+.reveal .slides section.architecture :is(.stage, .part) p { margin: 0 0 8px; }
+.reveal .slides section.architecture :is(.stage, .part) strong { color: var(--sea); }
+.reveal .slides section.architecture .stage > p:first-child { font-size: 32px; }
+.reveal .slides section.architecture h3 { margin: 0 0 16px; }
+.reveal .slides section.architecture .anatomy { display: flex; align-items: center; gap: 28px; }
+.reveal .slides section.architecture .part { flex: 1; background: #f3fbfa; border-radius: 10px; padding: 18px 26px; font-size: 28px; }
+.reveal .slides section.architecture .part > p:last-child { margin: 0; }
+.reveal .slides section.architecture .plus { font-size: 52px; color: var(--coral); }
+.reveal .slides section.architecture .plus p { margin: 0; }
+.reveal .slides section.architecture .footnote-note { font-size: 22px; color: var(--grey); margin-top: 24px; }
+.reveal .slides section.architecture .footnote-note p { margin: 0; }
