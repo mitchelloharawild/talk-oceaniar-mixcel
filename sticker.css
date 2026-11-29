@@ -1,0 +1,3 @@
+/* The mixcel sticker floating top right of every slide, where the title slide
+   has it (the theme's .title-hex, so that slide is left out) */
+.reveal .slides section.slide:not(.oceaniar-title)::after { content: ""; position: absolute; right: var(--px); top: 56px; width: 220px; aspect-ratio: 520 / 600; background: url(img/mixcel.svg) center / contain no-repeat; z-index: 10; pointer-events: none; }

@@ -1,0 +1,64 @@
+---
+title: mixcel
+subtitle: Excel for R with all the awful metadata
+kicker: Sunday 29 November 2026
+author:
+  - name: Mitchell O'Hara-Wild
+  - name: Krisanat Anukarnsakulchularp
+  - name: Claude
+    icon: img/clawd.svg
+hex: img/mixcel.svg
+hex-alt: mixcel hex sticker
+format:
+  oceaniar-revealjs:
+    embed-resources: true
+    css: [sticker.css]
+    footer: "[Oceania[R]{.r} [2026]{.yr}]{.wm} [github.com/mitchelloharawild/mixcel](https://github.com/mitchelloharawild/mixcel)"
+execute:
+  echo: true
+---
+
+## Keep everything {kicker="The idea"}
+
+::: columns
+::: {.column width="50%"}
+
+### Values
+
+Each cell keeps its own type
+
+| In the cell  | Type    |
+|--------------|---------|
+| `42`         | number  |
+| `29/11/2026` | date    |
+| `TRUE`       | logical |
+| `N/A`        | text    |
+| `#DIV/0!`    | error   |
+
+:::
+::: {.column width="50%"}
+
+### Metadata
+
+Each cell keeps its context
+
+| Kind       | Such as                             |
+|------------|-------------------------------------|
+| Fonts      | name, size, bold, italic, colour    |
+| Cell style | fill, borders, alignment, formats   |
+| Comments   | author and text                     |
+
+:::
+:::
+
+<!-- Parked slide
+
+## Excel files are not data
+
+* "Numeric" columns containing `N/A`, `-` and `TBC`
+* Dates stored as text, numbers formatted as dates
+* Meaning encoded in cell colour
+* Merged cells and three-row headers
+* `survey_final_v3_REAL_final_USE_THIS_ONE.xlsx`
+
+-->
