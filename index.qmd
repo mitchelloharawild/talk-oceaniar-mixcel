@@ -274,11 +274,20 @@ Built with the help of Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5
 
 :::
 
-# Try it out
+## {#try-it-out .oceaniar-title .night .has-art}
 
-`pak::pak("mitchelloharawild/mixcel")`
+<!-- The layout of the theme's title-slide.html -->
 
-[github.com/mitchelloharawild/mixcel](https://github.com/mitchelloharawild/mixcel)
+```{=html}
+<div class="lockup"><span class="hexlogo" role="img" aria-label="OceaniaR hex sticker"></span><div><p class="wm">Oceania<span class="r">R</span> <span class="yr">2026</span></p><p class="org">Naarm (Melbourne)</p></div></div>
+<div class="title-main">
+<h1 class="title">Try it out</h1>
+<p class="subtitle"><code>pak::pak("mitchelloharawild/mixcel")</code></p>
+<p class="subtitle"><a href="https://github.com/mitchelloharawild/mixcel">github.com/mitchelloharawild/mixcel</a></p>
+</div>
+<div class="title-hex"><img class="nostretch" src="img/mixcel.svg" alt="mixcel hex sticker"></div>
+<div class="title-foot"><div class="people"><p class="person"><b>Mitchell O’Hara-Wild</b></p><p class="person"><b>Krisanat Anukarnsakulchularp</b></p><p class="person"><img class="person-icon nostretch" src="img/clawd.svg" alt=""><b>Claude</b></p></div></div>
+```
 
 <!-- Parked slide
 
