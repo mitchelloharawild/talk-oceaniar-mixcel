@@ -21,6 +21,26 @@ execute:
 ```{r}
 #| include: false
 source("R/excel-preview.R")
+# print cell styles (fills, font colours, emphasis) in the R output, without
+# pillar's grey text and red negative numbers
+options(
+  crayon.enabled = TRUE, crayon.colors = 256,
+  pillar.subtle = FALSE, pillar.neg = FALSE
+)
+# show the console's ANSI styles as HTML
+local({
+  plain_output <- knitr::knit_hooks$get("output")
+  knitr::knit_hooks$set(output = function(x, options) {
+    if (!any(grepl("\033[", x, fixed = TRUE))) {
+      return(plain_output(x, options))
+    }
+    paste0(
+      "\n::: {.cell-output .cell-output-stdout}\n```{=html}\n<pre><code>",
+      fansi::to_html(fansi::html_esc(x), warn = FALSE),
+      "</code></pre>\n```\n:::\n"
+    )
+  })
+})
 ```
 
 ## Keep everything {kicker="The idea"}
