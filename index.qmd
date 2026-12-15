@@ -16,6 +16,12 @@ format:
     footer: "[Oceania[R]{.r} [2026]{.yr}]{.wm} [github.com/mitchelloharawild/mixcel](https://github.com/mitchelloharawild/mixcel)"
 execute:
   echo: true
+pagetitle: "mixcel"
+citation:
+  event-title: "OceaniaR hackathon 2026"
+  event-place: "Melbourne, Australia"
+slides-hub:
+  slug: oceaniar-mixcel
 ---
 
 ```{r}
