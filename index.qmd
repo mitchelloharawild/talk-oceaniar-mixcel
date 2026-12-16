@@ -20,7 +20,8 @@ pagetitle: "mixcel"
 citation:
   event-title: "OceaniaR hackathon 2026"
   event-place: "Melbourne, Australia"
-slides-hub:
+hub:
+  repo: mitchelloharawild/slides
   slug: oceaniar-mixcel
 ---
 
